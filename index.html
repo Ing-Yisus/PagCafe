@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cafetería UATV</title>
+  <style>
+    @media print {
+  body * {
+    visibility: hidden;
+  }
+}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f1ec;color:#4b2e1e}
+
+    header{padding:10px;text-align:center;background:#fff;border-bottom:4px solid #8b5e3c}
+
+    .container{display:flex}
+
+    .sidebar{
+      width:230px;
+      background:#e3c9a8;
+      min-height:100vh;
+      padding:20px 15px;
+      box-sizing:border-box;
+      position:sticky;
+      top:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .menu{
+      background:#f5efe6;
+      border:3px solid #c7a17a;
+      border-radius:10px;
+      padding:15px;
+    }
+
+    .menu h3{text-align:center;margin-top:0}
+
+    .menu button{
+      width:100%;
+      margin:6px 0;
+      padding:10px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      background:#fff;
+      color:#4b2e1e;
+      font-weight:bold;
+    }
+
+    .menu button.active{
+      background:#8b5e3c;
+      color:#fff
+    }
+
+    .sidebar-logo{
+      text-align:center;
+      margin-top:20px
+    }
+    .sidebar-logo img{
+      width:100px
+    }
+    .content{
+      flex:1;
+      padding:20px
+    }
+
+    section{
+      margin-bottom:80px}
+
+    section h2{
+      background:#e3c9a8;
+      border-left:6px solid #8b5e3c;
+      padding:10px;
+      margin-top:0;
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px}
+
+    .item{
+      background:#fff;
+      border-radius:10px;
+      padding:10px;
+      text-align:center;
+      cursor:pointer;
+      border:3px solid transparent;
+      transition:0.2s;
+    }
+
+    .item.selected{border-color:#8b5e3c;background:#f5efe6}
+
+    .item img{width:100%;height:150px;object-fit:cover;border-radius:8px}
+
+    #pedido{
+      margin-top:-70px;
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      border:3px solid #8b5e3c;
+    }
+    #pedido > div > div:first-child{
+      padding:10px;
+    }
+    #pedido label{
+      font-size:14px;
+    }
+    #pedido input{
+      padding:4px;
+      margin:3px 0;
+      font-size:14px;
+    }
+    #pedido ul{
+      list-style:none;
+      padding:0
+    }
+    #imprimir{
+      margin-top:10px;
+      padding:12px;
+      width:100%;
+      font-size:16px;
+      cursor:pointer;
+      background:#8b5e3c;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <aside class="sidebar">
+    <div class="menu">
+      <header>
+        <h1>Cafetería UATV</h1>
+      </header> <br>
+      <h3>MENÚ</h3>
+      <center><img src="cafe.png" alt="Logo Cafetería" style="height:100px;"></center>
+      
+      <button onclick="ir('desayunos',this)">Desayunos</button>
+      <button onclick="ir('comidas',this)">Comidas</button>
+      <button onclick="ir('bebidas',this)">Bebidas</button>
+      <button onclick="ir('postres',this)">Postres</button>
+      <button onclick="ir('golosinas',this)">Golosinas</button>
+      <button onclick="ir('frutas',this)">Frutas</button>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <section id="desayunos"><h2>Desayunos</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Chilaquiles R',50)"><img src="chilaquiles-rojos.jpg"><span>Chilaquiles R $50</span></div>
+      <div class="item" onclick="toggle(this,'Chilaquiles V',45)"><img src="chilaquiles-verdes.jpg"><span>Chilaquiles V $45</span></div>
+      <div class="item" onclick="toggle(this,'Enchiladas V',60)"><img src="enchiladas_verdes.webp"><span>Enchiladas V $60</span></div>
+      <div class="item" onclick="toggle(this,'Enchiladas R',55)"><img src="Enchiladas-rojas-2.jpg"><span>Enchiladas R $55</span></div>
+      <div class="item" onclick="toggle(this,'Omelette Jamón',40)"><img src="omelette.jpg"><span>Omelette Jamón $40</span></div>
+      <div class="item" onclick="toggle(this,'Omelette Mixto',70)"><img src="omelette-champinon-y-pavo.jpg"><span>Omelette Mixto $70</span></div>
+      <div class="item" onclick="toggle(this,'Pollo en Salsa V',65)"><img src="pollo_verde.webp"><span>Pollo en Salsa V $65</span></div>
+      <div class="item" onclick="toggle(this,'Tacos Arabe',50)"><img src="tacos_arabe.jpg"><span>Tacos Arabe $50</span></div>
+    </div></section>
+
+    <section id="comidas"><h2>Comidas</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Pipian',80)"><img src="pipian.jpg"><span>Pipian $80</span></div>
+      <div class="item" onclick="toggle(this,'Caldo de pollo',90)"><img src="caldo.jpg"><span>Caldo de pollo $90</span></div>
+      <div class="item" onclick="toggle(this,'Arroz con Huevo',85)"><img src="huevo_arroz.jpeg"><span>Arroz con Huevo$85</span></div>
+      <div class="item" onclick="toggle(this,'Huevo a la Mexicana',75)"><img src="huevos-a-la-mexicana-1.jpg"><span>Huevos a la Mexicana $75</span></div>
+      <div class="item" onclick="toggle(this,'Tostadas de tinga',95)"><img src="Tinga-Tostadas.jpg"><span>Tostadas de tinga $95</span></div>
+      <div class="item" onclick="toggle(this,'Espaguetti Verde',100)"><img src="verde_espagueti.jpg"><span>Espaguetti Verde $100</span></div>
+      <div class="item" onclick="toggle(this,'Carne Enchilada',85)"><img src="enchilada_carne.jpg"><span>Carne Enchilada $85</span></div>
+      <div class="item" onclick="toggle(this,'Espaguetti con Pechuga',90)"><img src="espagueti.jpg"><span>Espaguetti con Pechuga $90</span></div>
+    </div></section>
+
+    <section id="bebidas"><h2>Bebidas</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Boings',20)"><img src="boing_mango.webp"><span>Boings $20</span></div>
+      <div class="item" onclick="toggle(this,'Aguas de Sabor',25)"><img src="aguasfresca.jpg"><span>Aguas de Sabor $25</span></div>
+      <div class="item" onclick="toggle(this,'Awua',30)"><img src="aguita.avif"><span>Awua $30</span></div>
+      <div class="item" onclick="toggle(this,'Café Frio',22)"><img src="cafe_frio.jpg"><span>Café Frio $22</span></div>
+      <div class="item" onclick="toggle(this,'Coka Cola',28)"><img src="coka.jpg"><span>Coka Cola $28</span></div>
+      <div class="item" onclick="toggle(this,'Agua Grande',35)"><img src="grande_agua.avif"><span>Agua Grande $35</span></div>
+      <div class="item" onclick="toggle(this,'Suero',18)"><img src="suerito.jpg"><span>Suero $18</span></div>
+      <div class="item" onclick="toggle(this,'Refrescos de Lata',40)"><img src="lata_refres.webp"><span>Refrescos de Lata $40</span></div>
+    </div></section>
+
+    <section id="postres"><h2>Postres</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Panquesito',30)"><img src="pan-quesito.jpg"><span>Panquesito $30</span></div>
+      <div class="item" onclick="toggle(this,'Rollito',35)"><img src="pan.webp"><span>Rollito $35</span></div>
+      <div class="item" onclick="toggle(this,'Chocodona',28)"><img src="chocodona.jpg"><span>Chocodona $28</span></div>
+      <div class="item" onclick="toggle(this,'Flan',40)"><img src="flan.webp"><span>Flan $40</span></div>
+      <div class="item" onclick="toggle(this,'ChocoFlan',32)"><img src="chocoflan.jpg"><span>ChocoFlan $32</span></div>
+      <div class="item" onclick="toggle(this,'Cereales',45)"><img src="cereal.jpg"><span>Cereales $45</span></div>
+      <div class="item" onclick="toggle(this,'Gelatina',38)"><img src="gelatina.jpg"><span>Gelatina $38</span></div>
+      <div class="item" onclick="toggle(this,'Gelatina con Yogurt',50)"><img src="gela con yogurt.jpg"><span>Gelatina con Yogurt $50</span></div>
+    </div></section>
+
+    <section id="golosinas"><h2>Golosinas</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Cacahuates',10)"><img src="cacahuate.webp"><span>Cacahuates $10</span></div>
+      <div class="item" onclick="toggle(this,'Cacahuate Enchilado',12)"><img src="cacahuatechilado.webp"><span>Cacahuate Enchilado $12</span></div>
+      <div class="item" onclick="toggle(this,'Gomis Chamoy',15)"><img src="gomichamoy.jpg"><span>Gomis Chamoy $15</span></div>
+      <div class="item" onclick="toggle(this,'Gomitas',8)"><img src="gomitas.jpeg"><span>Gomitas $8</span></div>
+      <div class="item" onclick="toggle(this,'Bubbaloo',14)"><img src="bubbaloo.webp"><span>Bubbaloo $14</span></div>
+      <div class="item" onclick="toggle(this,'Trindet',16)"><img src="trident.jpg"><span>Trindet $16</span></div>
+      <div class="item" onclick="toggle(this,'Pistaches',9)"><img src="pista.webp"><span>Pistaches $9</span></div>
+      <div class="item" onclick="toggle(this,'Paletas',20)"><img src="paletas.jpg"><span>Paletas $20</span></div>
+    </div></section>
+
+    <section id="frutas"><h2>Frutas</h2><div class="grid">
+      <div class="item" onclick="toggle(this,'Fruta Variada',15)"><img src="fruta.webp"><span>Fruta Variada $25</span></div>
+    </div></section>
+
+    <section id="pedido">
+  <h2>Pedido</h2>
+
+  <div style="display:flex; gap:20px; flex-wrap:wrap">
+
+    <!-- CUADRO 1: DATOS -->
+    <div style="flex:1; min-width:250px; border:2px solid #8b5e3c; padding:15px; border-radius:10px;">
+      <label>Nombre:</label>
+      <input type="text" id="nombre">
+
+      <label>Número de pedido:</label>
+      <input type="text" id="numPedido" readonly>
+
+      <label>Hora:</label>
+      <input type="text" id="hora" readonly>
+    </div>
+
+    <!-- CUADRO 2: PRODUCTOS -->
+    <div style="flex:1; min-width:250px; border:2px solid #8b5e3c; padding:15px; border-radius:10px;">
+      <ul id="lista"></ul>
+      <h3>Total: $<span id="total">0</span></h3>
+      <button id="imprimir" onclick="imprimirTicket()">Imprimir pedido</button>
+    </div>
+
+  </div>
+</section>
+
+
+  </main>
+</div>
+
+<script>
+let folio = localStorage.getItem('folioPedido')
+  ? parseInt(localStorage.getItem('folioPedido'))
+  : 1;
+
+document.getElementById('numPedido').value = folio;
+document.getElementById('hora').value = new Date().toLocaleTimeString();
+
+let total=0;
+const lista=document.getElementById('lista');
+const pedidos={};
+
+//document.getElementById('numPedido').value=Math.floor(Math.random()*10000);
+//document.getElementById('hora').value=new Date().toLocaleTimeString();
+
+function ir(id, btn){
+  // Ocultar todas las secciones excepto pedido
+  document.querySelectorAll('main section').forEach(sec=>{
+    if(sec.id !== 'pedido'){
+      sec.style.display = 'none';
+    }
+  });
+
+  // Mostrar solo la sección seleccionada
+  document.getElementById(id).style.display = 'block';
+
+  // Scroll
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+
+  // Botón activo
+  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function toggle(el, nombre, precio){
+  if(pedidos[nombre]){
+    pedidos[nombre].cantidad++;
+  } else {
+    pedidos[nombre] = { precio: precio, cantidad: 1 };
+    el.classList.add('selected');
+  }
+  actualizarPedido();
+}
+function actualizarPedido(){
+  lista.innerHTML = '';
+  total = 0;
+
+  for(let p in pedidos){
+    const item = pedidos[p];
+    const subtotal = item.precio * item.cantidad;
+    total += subtotal;
+
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <strong>${p}</strong> <br>
+      $${item.precio} x ${item.cantidad} = <b>$${subtotal}</b>
+      <br>
+      <button onclick="cambiarCantidad('${p}', -1)">➖</button>
+      <button onclick="cambiarCantidad('${p}', 1)">➕</button>
+    `;
+    lista.appendChild(li);
+  }
+
+  document.getElementById('total').innerText = total;
+  guardarPedido();
+}
+
+function cambiarCantidad(nombre, cambio){
+  pedidos[nombre].cantidad += cambio;
+
+  if(pedidos[nombre].cantidad <= 0){
+    delete pedidos[nombre];
+
+    document.querySelectorAll('.item').forEach(i=>{
+      if(i.innerText.includes(nombre)){
+        i.classList.remove('selected');
+      }
+    });
+  }
+
+  actualizarPedido();
+}
+
+// --- MOSTRAR SOLO DESAYUNOS AL CARGAR ---
+document.querySelectorAll('main section').forEach(sec=>{
+  if(sec.id !== 'desayunos' && sec.id !== 'pedido'){
+    sec.style.display = 'none';
+  }
+});
+
+// Marcar Desayunos como activo en el menú
+document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
+document.querySelector('.menu button').classList.add('active');
+
+function guardarPedido(){
+  localStorage.setItem('pedido', JSON.stringify(pedidos));
+  localStorage.setItem('total', total);
+  localStorage.setItem('nombre', document.getElementById('nombre').value);
+}
+
+function cargarPedido(){
+  const p = JSON.parse(localStorage.getItem('pedido'));
+  if(p){
+    Object.assign(pedidos,p);
+    total=parseFloat(localStorage.getItem('total')) || 0;
+    document.getElementById('nombre').value = localStorage.getItem('nombre') || '';
+    actualizarPedido();
+  }
+}
+
+cargarPedido();
+
+function imprimirTicket() {
+  let nombre = document.getElementById('nombre').value || 'Cliente';
+  let hora = document.getElementById('hora').value;
+
+  let detalle = '';
+  for (let p in pedidos) {
+    detalle += `${pedidos[p].cantidad} x ${p}\n`;
+  }
+
+  let ticket = `
+CAFETERÍA UATV
+-------------------------
+Pedido #${folio}
+Hora: ${hora}
+Cliente: ${nombre}
+-------------------------
+${detalle}
+-------------------------
+TOTAL: $${total}
+Gracias por su compra ☕
+  `;
+
+  let ventana = window.open('', '', 'width=300,height=600');
+  ventana.document.write(`
+    <pre style="font-family: monospace; font-size:12px">
+${ticket}
+    </pre>
+  `);
+  ventana.document.close();
+  ventana.print();
+  ventana.close();
+
+// AUMENTA FOLIO DESPUÉS DE IMPRIMIR
+folio++;
+localStorage.setItem('folioPedido', folio);
+document.getElementById('numPedido').value = folio;
+
+  // LIMPIAR PEDIDO
+  for (let p in pedidos) delete pedidos[p];
+  actualizarPedido();
+}
+
+</script>
+</body>
+</html>
